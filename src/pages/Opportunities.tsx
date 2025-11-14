@@ -7,32 +7,42 @@ import { GraduationCap, BookOpen, Award, Briefcase } from "lucide-react";
 const Opportunities = () => {
   const scholarships = [
     {
-      name: "Government of Nepal SEE Scholarship",
-      provider: "Government of Nepal",
-      eligibility: "Students with GPA 3.6+ from public schools",
-      coverage: "Full tuition for +2 level",
-      deadline: "Within 3 months of SEE results",
+      name: "HELP Scholarship",
+      description: "Provided by the HELP organization, this scholarship supports around 50 students each year for two years, aiming to assist those in need of financial aid to pursue higher education.",
+      requirements: ["Paper 1", "Paper 2", "Paper 3", "Paper 4"],
     },
     {
-      name: "Jagadamba Scholarship",
-      provider: "Jagadamba Group",
-      eligibility: "District toppers and students with GPA 3.8+",
-      coverage: "Rs. 50,000 per year",
-      deadline: "July",
+      name: "CTEVT Scholarship",
+      description: "Offered by the Council for Technical Education and Vocational Training, this scholarship aims to support students pursuing technical education and vocational training in various disciplines. It is awarded to 100 students annually.",
+      requirements: [
+        "Academic transcripts",
+        "Recommendation letters",
+        "Personal statement",
+        "Proof of financial need"
+      ],
+      deadline: "June 15, 2024",
     },
     {
-      name: "KAAFAL Foundation Scholarship",
-      provider: "KAAFAL Foundation",
-      eligibility: "Students from rural areas with GPA 3.2+",
-      coverage: "Up to Rs. 100,000 per year",
-      deadline: "August",
+      name: "Samantha Foundation Scholarship",
+      description: "Sponsored by the Samantha Foundation, this scholarship assists underprivileged students in achieving their higher education goals. It supports 75 students each year across various fields of study.",
+      requirements: [
+        "Completed application form",
+        "Academic records",
+        "Essay on a given topic",
+        "Letters of recommendation"
+      ],
+      deadline: "July 10, 2024",
     },
     {
-      name: "Norvic Academic Excellence Award",
-      provider: "Norvic Hospital",
-      eligibility: "Science stream students with 90%+ marks",
-      coverage: "Full scholarship for science stream",
-      deadline: "September",
+      name: "UWC Scholarship",
+      description: "The United World Colleges (UWC) Scholarship provides an opportunity for students to attend one of the UWC schools worldwide, focusing on academic excellence and fostering international understanding. Around 50 scholarships are awarded annually.",
+      requirements: [
+        "Completed UWC application form",
+        "School transcripts",
+        "Personal essay",
+        "Interviews"
+      ],
+      deadline: "August 1, 2024",
     },
   ];
 
@@ -98,23 +108,25 @@ const Opportunities = () => {
                         <CardTitle className="text-xl flex-1">{scholarship.name}</CardTitle>
                         <Badge className="ml-2">Active</Badge>
                       </div>
-                      <CardDescription className="text-base font-semibold text-primary">
-                        {scholarship.provider}
+                      <CardDescription className="text-base">
+                        {scholarship.description}
                       </CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-3">
+                    <CardContent className="space-y-4">
                       <div>
-                        <span className="font-semibold text-sm">Eligibility: </span>
-                        <span className="text-muted-foreground text-sm">{scholarship.eligibility}</span>
+                        <h4 className="font-semibold mb-2 text-sm">Requirements:</h4>
+                        <ul className="list-disc list-inside space-y-1 text-muted-foreground text-sm">
+                          {scholarship.requirements.map((req, idx) => (
+                            <li key={idx}>{req}</li>
+                          ))}
+                        </ul>
                       </div>
-                      <div>
-                        <span className="font-semibold text-sm">Coverage: </span>
-                        <span className="text-muted-foreground text-sm">{scholarship.coverage}</span>
-                      </div>
-                      <div>
-                        <span className="font-semibold text-sm">Deadline: </span>
-                        <span className="text-muted-foreground text-sm">{scholarship.deadline}</span>
-                      </div>
+                      {scholarship.deadline && (
+                        <div className="pt-2 border-t">
+                          <span className="font-semibold text-sm">Deadline: </span>
+                          <span className="text-muted-foreground text-sm">{scholarship.deadline}</span>
+                        </div>
+                      )}
                     </CardContent>
                   </Card>
                 ))}
